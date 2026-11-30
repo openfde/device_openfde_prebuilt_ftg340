@@ -56,3 +56,31 @@ $(foreach lib,$(libs_lib_hw),\
 # $(1): module name (and file name)
 # $(2): source file name
 # $(3): relative install dir
+
+# $1: LOCAL_PATH 下的源目录，例如 etc / bin
+# $2: 相对源目录的文件路径
+# $3: LOCAL_MODULE_CLASS，例如 ETC / EXECUTABLES
+define define-openfde-prebuilt-file
+include $$(CLEAR_VARS)
+LOCAL_MODULE := openfde_$1_$(subst /,_,$2)
+LOCAL_MODULE_CLASS := $3
+LOCAL_MODULE_TAGS := optional
+LOCAL_SRC_FILES := $1/$2
+LOCAL_MODULE_STEM := $(notdir $2)
+LOCAL_MODULE_PATH := $$(TARGET_OUT_VENDOR)/$1
+ifneq ($(dir $2),./)
+LOCAL_MODULE_RELATIVE_PATH := $(patsubst %/,%,$(dir $2))
+endif
+LOCAL_PROPRIETARY_MODULE := true
+LOCAL_CHECK_ELF_FILES := false
+include $$(BUILD_PREBUILT)
+endef
+
+etc_files := $(sort $(shell cd $(LOCAL_PATH)/etc 2>/dev/null && find . -type f | sed 's|^\./||'))
+$(foreach f,$(etc_files),\
+    $(eval $(call define-openfde-prebuilt-file,etc,$(f),ETC)))
+
+bin_files := $(sort $(shell cd $(LOCAL_PATH)/bin 2>/dev/null && find . -type f | sed 's|^\./||'))
+$(foreach f,$(bin_files),\
+    $(eval $(call define-openfde-prebuilt-file,bin,$(f),EXECUTABLES)))
+
