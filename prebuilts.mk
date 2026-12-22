@@ -12,10 +12,10 @@ FTG340_PRODUCT_PACKAGES := \
     vulkan.FTG340 \
     libSPIRV_FTG340 \
     android.hardware.graphics.mapper@4.0-impl.ftg \
-    openfde_bin_hw_android.hardware.graphics.allocator@4.0-service.ftg \
-    openfde_etc_init_android.hardware.graphics.allocator@4.0-service.ftg.rc \
-    openfde_etc_vintf_manifest_android.hardware.graphics.mapper@4.0.ftg.xml \
-    openfde_etc_vintf_manifest_android.hardware.graphics.allocator@4.0.ftg.xml
+    openfde_bin_hw_android.hardware.graphics.allocator-service.ftg \
+    openfde_etc_init_android.hardware.graphics.allocator-service.ftg.rc \
+    openfde_etc_vintf_manifest_mapper.ftg.xml \
+    openfde_etc_vintf_manifest_android.hardware.graphics.allocator.ftg.xml
 PRODUCT_PACKAGES += \
         $(FTG340_PRODUCT_PACKAGES)
 endif
