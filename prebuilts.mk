@@ -5,13 +5,14 @@ FTG340_PRODUCT_PACKAGES := \
     libEGL_FTG340 \
     libGLESv1_CM_FTG340 \
     libGLESv2_FTG340 \
+    libCLC \
     libGAL \
     libGLSLC \
     libVSC \
     libvulkan_FTG340 \
     vulkan.FTG340 \
     libSPIRV_FTG340 \
-    android.hardware.graphics.mapper@4.0-impl.ftg \
+    mapper.ftg \
     openfde_bin_hw_android.hardware.graphics.allocator-service.ftg \
     openfde_etc_init_android.hardware.graphics.allocator-service.ftg.rc \
     openfde_etc_vintf_manifest_mapper.ftg.xml \
